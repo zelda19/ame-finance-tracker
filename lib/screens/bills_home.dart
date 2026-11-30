@@ -1,6 +1,8 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
-import '../bill.dart';
+import '../balance.dart';
 import '../bill_store.dart';
 import '../preview_data.dart';
 import 'add_bill.dart';
@@ -16,9 +18,11 @@ class BillsHome extends StatefulWidget {
   State<BillsHome> createState() => _BillsHomeState();
 }
 
-class _BillsHomeState extends State<BillsHome> {
+class _BillsHomeState extends State<BillsHome> with WidgetsBindingObserver {
   BillStore? store;
-  List<Bill> bills = [];
+  List<BillBalance> bills = [];
+  Timer? clock;
+  String today = calendarDate(DateTime.now());
   bool loading = true;
   bool openingBill = false;
   String? error;
@@ -26,7 +30,19 @@ class _BillsHomeState extends State<BillsHome> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    clock = Timer.periodic(const Duration(seconds: 30), (_) => updateToday());
     load();
+  }
+
+  void updateToday() {
+    final current = calendarDate(DateTime.now());
+    if (mounted && current != today) setState(() => today = current);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) updateToday();
   }
 
   Future<void> load() async {
@@ -42,7 +58,7 @@ class _BillsHomeState extends State<BillsHome> {
         return;
       }
       store = opened;
-      final records = await opened.listBills();
+      final records = await opened.listBalances();
       if (mounted) setState(() => bills = records);
     } catch (_) {
       if (mounted) {
@@ -57,6 +73,8 @@ class _BillsHomeState extends State<BillsHome> {
 
   @override
   void dispose() {
+    clock?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
     store?.close();
     super.dispose();
   }
@@ -69,21 +87,19 @@ class _BillsHomeState extends State<BillsHome> {
     if (mounted) await load();
   }
 
-  Future<void> open(Bill bill) async {
+  Future<void> open(BillBalance bill) async {
     if (openingBill) return;
     openingBill = true;
     try {
-      final saved = await store!.getBill(bill.id!);
+      final saved = await store!.getBalance(bill.bill.id!);
       if (!mounted) return;
       await Navigator.push<void>(
         context,
         MaterialPageRoute(
-          builder: (_) => BillDetailsPreview(
-            bill: billPresentation(saved),
-            persisted: true,
-          ),
+          builder: (_) => SavedBillDetails(store: store!, record: saved),
         ),
       );
+      if (mounted) await load();
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -115,10 +131,14 @@ class _BillsHomeState extends State<BillsHome> {
         ),
       );
     }
-    final presentations = bills.map(billPresentation).toList();
+    final presentations = bills
+        .map((bill) => billPresentation(bill, today))
+        .toList();
     return HomePreview(
       bills: presentations,
       persisted: true,
+      monthly: MonthlyBalance(bills, today),
+      today: today,
       onAddBill: add,
       onOpenBill: (PreviewBill view) =>
           open(bills[presentations.indexOf(view)]),
