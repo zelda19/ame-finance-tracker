@@ -3,7 +3,7 @@
 <p align="center"><strong>Know what's due. See what's left.</strong></p>
 
 <p align="center">
-  An offline Android bill tracker for everyday expenses in Philippine pesos (₱).<br>
+  An offline Android bill tracker for everyday expenses in peso.<br>
   No bank sync or cloud account required.
 </p>
 
