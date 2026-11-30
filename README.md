@@ -2,6 +2,11 @@
 
 **know what's due, see what's left.**
 
+![Flutter](https://img.shields.io/badge/Flutter-Android%20app-02569B)
+![Dart](https://img.shields.io/badge/Dart-3.14%2B-0175C2)
+![SQLite](https://img.shields.io/badge/SQLite-local%20storage-003B57)
+![Tests](https://img.shields.io/badge/tests-15%20passing-25623D)
+
 an offline-first android app for tracking bills, manual payments, and remaining balances in philippine pesos. built with flutter and sqlite so everything stays on your device.
 
 <p align="center">
