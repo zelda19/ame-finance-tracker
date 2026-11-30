@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../preview_data.dart';
+import '../balance.dart';
 import '../theme.dart';
 import '../widgets/bill_card.dart';
 import '../widgets/panel.dart';
@@ -12,12 +13,16 @@ class HomePreview extends StatefulWidget {
     this.persisted = false,
     this.onAddBill,
     this.onOpenBill,
+    this.monthly,
+    this.today = '2026-11-21',
   });
 
   final List<PreviewBill> bills;
   final bool persisted;
   final VoidCallback? onAddBill;
   final ValueChanged<PreviewBill>? onOpenBill;
+  final MonthlyBalance? monthly;
+  final String today;
 
   @override
   State<HomePreview> createState() => _HomePreviewState();
@@ -158,47 +163,40 @@ class _HomePreviewState extends State<HomePreview> {
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
                 const SizedBox(height: 14),
-                if (!widget.persisted)
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      spacing: 8,
-                      children: [
-                        for (final label in labels)
-                          ConstrainedBox(
-                            constraints: const BoxConstraints(minHeight: 48),
-                            child: ChoiceChip(
-                              label: Text(label),
-                              selected: filter == label,
-                              showCheckmark: false,
-                              selectedColor: cornflowerBlue,
-                              backgroundColor: Colors.white,
-                              side: BorderSide.none,
-                              shape: const StadiumBorder(),
-                              onSelected: (_) => setState(() => filter = label),
-                            ),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    spacing: 8,
+                    children: [
+                      for (final label in labels)
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(minHeight: 48),
+                          child: ChoiceChip(
+                            label: Text(label),
+                            selected: filter == label,
+                            showCheckmark: false,
+                            selectedColor: cornflowerBlue,
+                            backgroundColor: Colors.white,
+                            side: BorderSide.none,
+                            shape: const StadiumBorder(),
+                            onSelected: (_) => setState(() => filter = label),
                           ),
-                      ],
-                    ),
+                        ),
+                    ],
                   ),
+                ),
                 if (!showAll) ...[
                   const SizedBox(height: 14),
-                  if (widget.persisted)
-                    const Panel(
-                      color: cornflowerBlue,
-                      radius: 28,
-                      padding: 20,
-                      child: Text(
-                        'Bill saving preview\nMonthly totals and payments are not available yet.',
-                      ),
-                    )
-                  else
-                    _MonthlyHero(empty: widget.bills.isEmpty),
+                  _MonthlyHero(
+                    empty: widget.bills.isEmpty,
+                    monthly: widget.monthly,
+                    today: widget.today,
+                  ),
                   const SizedBox(height: 30),
                   Semantics(
                     header: true,
                     child: Text(
-                      widget.persisted ? 'Saved bills' : 'Needs Attention',
+                      'Needs Attention',
                       style: Theme.of(context).textTheme.titleMedium
                           ?.copyWith(fontWeight: FontWeight.w600),
                     ),
@@ -296,9 +294,11 @@ class _HeaderButton extends StatelessWidget {
 }
 
 class _MonthlyHero extends StatelessWidget {
-  const _MonthlyHero({required this.empty});
+  const _MonthlyHero({required this.empty, this.monthly, required this.today});
 
   final bool empty;
+  final MonthlyBalance? monthly;
+  final String today;
 
   @override
   Widget build(BuildContext context) => Panel(
@@ -313,7 +313,7 @@ class _MonthlyHero extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                'Remaining in November',
+                'Remaining in ${const ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][int.parse(today.substring(5, 7)) - 1]}',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
@@ -346,13 +346,29 @@ class _MonthlyHero extends StatelessWidget {
           ],
         ),
         Text(
-          empty ? '₱0.00' : '₱1,350.00',
+          monthly != null
+              ? formatPesos(monthly!.remaining)
+              : empty
+              ? '₱0.00'
+              : '₱1,350.00',
           style: Theme.of(context).textTheme.headlineLarge?.copyWith(
             fontWeight: FontWeight.bold,
             fontFeatures: const [FontFeature.tabularFigures()],
           ),
         ),
-        if (empty)
+        if (monthly != null) ...[
+          if (monthly!.progress != null) ...[
+            LinearProgressIndicator(
+              value: monthly!.progress,
+              color: inkBlack,
+              backgroundColor: paperWhite,
+            ),
+            const Text('Payment progress for known bills'),
+          ] else
+            const Text('No bills with a known amount due this month.'),
+          if (monthly!.pending > 0)
+            Text('${monthly!.pending} pending bill amounts aren’t included.'),
+        ] else if (empty)
           const Text('No bills with a known amount due this month.')
         else ...[
           const LinearProgressIndicator(

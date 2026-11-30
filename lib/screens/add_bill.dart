@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../bill.dart';
+import '../balance.dart';
 import '../bill_store.dart';
 import '../preview_data.dart';
 import 'bill_details_preview.dart';
@@ -48,8 +48,10 @@ class _AddBillState extends State<AddBill> {
       await Navigator.pushReplacement<void, void>(
         context,
         MaterialPageRoute(
-          builder: (_) =>
-              BillDetailsPreview(bill: billPresentation(bill), persisted: true),
+          builder: (_) => SavedBillDetails(
+            store: widget.store,
+            record: BillBalance(bill, []),
+          ),
         ),
       );
     } on FormatException catch (invalid) {
@@ -135,25 +137,14 @@ class _AddBillState extends State<AddBill> {
   );
 }
 
-String calendarDate(DateTime date) =>
-    '${date.year.toString().padLeft(4, '0')}-'
-    '${date.month.toString().padLeft(2, '0')}-'
-    '${date.day.toString().padLeft(2, '0')}';
-
-PreviewBill billPresentation(Bill bill) {
-  final amount = bill.amountCentavos;
-  final whole = amount == null
-      ? ''
-      : (amount ~/ 100).toString().replaceAllMapped(
-          RegExp(r'(\d)(?=(\d{3})+$)'),
-          (match) => '${match[1]},',
-        );
+PreviewBill billPresentation(BillBalance record, String today) {
+  final bill = record.bill;
+  final amount = record.remaining;
   return PreviewBill(
     bill.title,
     bill.dueDate,
-    amount == null
-        ? 'Amount pending'
-        : '₱$whole.${(amount % 100).toString().padLeft(2, '0')}',
-    amount == null ? 'Amount pending' : 'Unpaid',
+    amount == null ? 'Amount pending' : formatPesos(amount),
+    record.status(today),
+    group: record.group(today),
   );
 }

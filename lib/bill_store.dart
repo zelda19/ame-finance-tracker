@@ -1,6 +1,8 @@
 import 'package:sqflite/sqflite.dart';
 
 import 'bill.dart';
+import 'balance.dart';
+import 'payment.dart';
 
 class BillStore {
   BillStore._(this._database);
@@ -102,6 +104,71 @@ class BillStore {
     if (rows.isEmpty) throw StateError('Bill not found.');
     return Bill.fromRow(rows.single);
   }
+
+  Future<Payment> recordPayment({
+    required int billId,
+    required String pesos,
+    required String paidDate,
+  }) => _database.transaction((txn) async {
+    final bills = await txn.query(
+      'bills',
+      where: 'id = ?',
+      whereArgs: [billId],
+    );
+    if (bills.isEmpty) throw StateError('Bill not found.');
+    if (Bill.fromRow(bills.single).amountCentavos == null) {
+      throw const FormatException(
+        'Enter the bill amount before recording a payment.',
+      );
+    }
+    // Check phone-local today inside the transaction, not just at review time.
+    final draft = Payment.draft(
+      billId,
+      pesos,
+      paidDate,
+      calendarDate(DateTime.now()),
+    );
+    final id = await txn.insert('payments', {
+      'bill_id': billId,
+      'amount_centavos': draft.amountCentavos,
+      'paid_date': draft.paidDate,
+    });
+    final rows = await txn.query('payments', where: 'id = ?', whereArgs: [id]);
+    return Payment.fromRow(rows.single);
+  });
+
+  Future<BillBalance> getBalance(int id) => _database.transaction((txn) async {
+    final bills = await txn.query('bills', where: 'id = ?', whereArgs: [id]);
+    if (bills.isEmpty) throw StateError('Bill not found.');
+    final payments = await txn.query(
+      'payments',
+      where: 'bill_id = ?',
+      whereArgs: [id],
+      orderBy: 'paid_date DESC, id DESC',
+    );
+    return BillBalance(
+      Bill.fromRow(bills.single),
+      payments.map(Payment.fromRow).toList(),
+    );
+  });
+
+  Future<List<BillBalance>> listBalances() =>
+      _database.transaction((txn) async {
+        final bills = await txn.query('bills', orderBy: 'due_date, id');
+        final payments = await txn.query(
+          'payments',
+          orderBy: 'paid_date DESC, id DESC',
+        );
+        final grouped = <int, List<Payment>>{};
+        for (final row in payments) {
+          final payment = Payment.fromRow(row);
+          grouped.putIfAbsent(payment.billId, () => []).add(payment);
+        }
+        return bills.map((row) {
+          final bill = Bill.fromRow(row);
+          return BillBalance(bill, grouped[bill.id] ?? []);
+        }).toList();
+      });
 
   Future<void> close() => _database.close();
 }
