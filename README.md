@@ -10,9 +10,9 @@
 an offline android app for tracking bills, manual payments, and remaining balances in philippine pesos. built with flutter and sqlite so everything stays on your device.
 
 <p align="center">
-  <img src="assets/demo.jpg" alt="Ame Finance Tracker home screen with bill filters, monthly balance summary, and upcoming bill cards" width="320">
-  <img src="assets/demo2.jpg" alt="Another Ame Finance Tracker preview" width="320">
-  <img src="assets/demo3.jpg" alt="Ame Finance Tracker add one-time bill form with title, amount and due date" width="320">
+  <img src="assets/demo.jpg" alt="Ame Finance Tracker home screen with bill filters, monthly balance summary, and upcoming bill cards" width="280">
+  <img src="assets/demo2.jpg" alt="Another Ame Finance Tracker preview" width="280">
+  <img src="assets/demo3.jpg" alt="Ame Finance Tracker add one-time bill form with title, amount and due date" width="280">
 </p>
 
 *screenshots use sample data and don't mean the app is ready to use.*
