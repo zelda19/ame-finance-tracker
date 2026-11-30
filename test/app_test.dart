@@ -1,10 +1,54 @@
 import 'package:ame_tracker/theme.dart';
 import 'package:ame_tracker/preview_data.dart';
+import 'package:ame_tracker/balance.dart';
+import 'package:ame_tracker/bill.dart';
+import 'package:ame_tracker/payment.dart';
+import 'package:ame_tracker/screens/add_bill.dart' show billPresentation;
 import 'package:ame_tracker/screens/home_preview.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  testWidgets(
+    'saved Home uses calculated totals and calendar filters, not fixtures',
+    (tester) async {
+      final records = [
+        BillBalance(Bill.draft('Old overdue', '600', '2026-10-20'), []),
+        BillBalance(Bill.draft('Today paid', '400', '2026-11-21'), [
+          Payment.draft(2, '500', '2026-11-21', '2026-11-21'),
+        ]),
+        BillBalance(Bill.draft('Day six', '850', '2026-11-27'), [
+          Payment.draft(3, '300', '2026-11-21', '2026-11-21'),
+        ]),
+        BillBalance(Bill.draft('Day seven', '800', '2026-11-28'), []),
+      ];
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: appTheme,
+          home: HomePreview(
+            persisted: true,
+            today: '2026-11-21',
+            monthly: MonthlyBalance(records, '2026-11-21'),
+            bills: records
+                .map((record) => billPresentation(record, '2026-11-21'))
+                .toList(),
+          ),
+        ),
+      );
+      expect(find.text('₱1,350.00'), findsOneWidget);
+      expect(find.text('Today paid'), findsNothing);
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Upcoming'));
+      await tester.pumpAndSettle();
+      expect(find.text('Day six'), findsOneWidget);
+      expect(find.text('Old overdue'), findsNothing);
+      expect(find.text('Day seven'), findsNothing);
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Overdue'));
+      await tester.pumpAndSettle();
+      expect(find.text('Old overdue'), findsOneWidget);
+      expect(find.text('Day six'), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
   Future<void> scrollTo(
     WidgetTester tester,
     Finder target, {

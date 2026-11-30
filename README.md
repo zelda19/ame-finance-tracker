@@ -1,44 +1,32 @@
-# Ame Tracker
+# Ame Finance Tracker
 
-Flutter Android development version of Bill Tracker. Starts with empty local SQLite storage; add a one-time bill with a title, peso amount and calendar due date, then reopen its details after restarting. Development application ID: `com.ame.tracker.dev` (launcher label: **Bill Tracker Dev**).
+**Know what's due. See what's left.**
 
-Use **fictional records only** until backup/restore verification. Step 3b saves bills, not payments or corrections. Live Home shows saved bills in due-date order, with no fixture totals or due-window filters; those return with real rules in 3c. The accepted phase-2 Home remains an explicit widget-test preview, never a storage seed. Settings, themes and backup are not implemented yet.
+An offline-first Android app for tracking bills, manual payments and remaining balances in Philippine pesos. Built with Flutter and SQLite to keep your records on your device.
 
-Start with the [requirements](docs/01-prd.md) and [phased plan](docs/06-plan.md).
-The folder `../projs archive/ame-tracker-kotlin-archive/` holds the original Git history, working changes, tests and UI reference. It is read-only reference, not a backup of records stored on the phone. Flutter starts fresh without importing phone records.
+<p align="center">
+  <img src="assets/demo.jpg" alt="Ame Finance Tracker home screen showing bill filters, a monthly balance summary and upcoming bill cards" width="320">
+</p>
 
-## Local tooling
+*Home screen preview. Displayed records are illustrative, not a guarantee of release readiness.*
 
-The tools are already installed but are not on the current PATH. In Bash, use temporary environment variables:
+## At a glance
 
-```bash
-export JAVA_HOME="$HOME/Applications/android-studio/jbr"
-export ANDROID_HOME="$HOME/Android/Sdk"
-export ANDROID_SDK_ROOT="$ANDROID_HOME"
-export PATH="$HOME/development/flutter/bin:$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH"
-flutter pub get
-flutter analyze
-flutter test
-flutter test integration_test -d <device-id>
-flutter build apk --debug
-```
+- **Local storage:** records stay in an on-device SQLite database.
+- **One-time bills:** save a title, peso amount and calendar due date, then reopen the details.
+- **Payments and balances:** implementation in progress, with payment history, remaining balances and Home filters.
+- **Focused design:** a simple overview of upcoming and overdue bills.
 
-After separate approval to install on a test device, use `flutter run -d <device-id>`. Android integration tests also install a development APK; they use unique fictional databases that are retained, not deleted. Rebuild/run the normal app afterward. Do not replace or clear the original Kotlin app.
+## Development status
 
-## Code layout
+**In development — not ready for real financial records.** The app starts with empty local storage. Development application ID: `com.ame.tracker.dev` (launcher label: **Bill Tracker Dev**).
 
-| File | Holds |
-|---|---|
-| `lib/main.dart` | `main()` and `MainApp` only |
-| `lib/bill.dart` | Bill values, exact peso parsing and real calendar-date validation |
-| `lib/bill_store.dart` | Version-1 three-table SQLite creation and bill save/read/close |
-| `lib/theme.dart` | Paper-white/ink/blue palette and the app theme |
-| `lib/preview_data.dart` | Display-only card values and test-only fictional fixtures |
-| `lib/screens/bills_home.dart` | Database loading/error states and saved-bill navigation |
-| `lib/screens/add_bill.dart` | Draft, calendar picker, guarded save and bill display formatting |
-| `lib/screens/home_preview.dart` | Shared accepted Home layout; fixture filters/summary only in preview mode |
-| `lib/screens/bill_details_preview.dart` | Shared read-only details; distinguishes saved bills from fixtures |
-| `lib/widgets/bill_card.dart` | Bill card and its navigation |
-| `lib/widgets/panel.dart` | Shared rounded panel surface |
+Use **fictional records only**. Payment persistence after an app restart and backup/restore are not fully verified. Corrections, system themes and backup remain unfinished.
 
-`flutter test`: 10 tests (8 accepted-preview widget checks plus 2 money/date rule tests). `flutter test integration_test -d <device-id>`: 5 native Android tests covering save/reopen, invalid writes, visible save flow, retained drafts on write failure and unavailable storage. Separate normal-app force-stop/relaunch evidence is in [the 3b handoff](docs/06-plan.md).
+## Built with
+
+**Flutter · Dart · SQLite · Material Design**
+
+## Focus
+
+A personal project exploring a clear, practical way to manage everyday bills: readable cards, a monthly balance overview and local-first storage. No bank sync, cloud accounts or automatic money movement.
