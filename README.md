@@ -1,33 +1,39 @@
 # Ame Finance Tracker
 
-**Know what's due. See what's left.**
+**know what's due, see what's left.**
 
-An offline-first Android app for tracking bills, manual payments and remaining balances in Philippine pesos. Built with Flutter and SQLite to keep your records on your device.
+an offline-first android app for tracking bills, manual payments, and remaining balances in philippine pesos. built with flutter and sqlite so everything stays on your device.
 
 <p align="center">
-  <img src="assets/demo.jpg" alt="Ame Finance Tracker home screen showing bill filters, a monthly balance summary and upcoming bill cards" width="320">
-  <img src="assets/demo2.jpg" alt="Additional Ame Finance Tracker app preview" width="320">
+  <img src="assets/demo.jpg" alt="Ame Finance Tracker home screen with bill filters, monthly balance summary, and upcoming bill cards" width="320">
+  <img src="assets/demo2.jpg" alt="Another Ame Finance Tracker preview" width="320">
 </p>
 
-*App previews. Displayed records are illustrative, not a guarantee of release readiness.*
+*screenshots use sample data and don't mean the app is ready to use.*
 
-## At a glance
+## what it does
 
-- **Local storage:** records stay in an on-device SQLite database.
-- **One-time bills:** save a title, peso amount and calendar due date, then reopen the details.
-- **Payments and balances:** implementation in progress, with payment history, remaining balances and Home filters.
-- **Focused design:** a simple overview of upcoming and overdue bills.
+- **local storage:** your records live in an on-device sqlite database.
+- **one-time bills:** add a title, peso amount, and due date, then open it to see the details.
+- **payments and balances:** still in progress. this will cover payment history, remaining balances, and home filters.
+- **simple overview:** see upcoming and overdue bills at a glance.
 
-## Development status
+## status
 
-**In development — not ready for real financial records.** The app starts with empty local storage. Development application ID: `com.ame.tracker.dev` (launcher label: **Bill Tracker Dev**).
+**still in development. don't use it for real financial records yet.**
 
-Use **fictional records only**. Payment persistence after an app restart and backup/restore are not fully verified. Corrections, system themes and backup remain unfinished.
+the app starts with empty local storage. dev application id is `com.ame.tracker.dev`, and the launcher shows as **Bill Tracker Dev**.
 
-## Built with
+use fictional records only. these aren't fully tested yet:
+- payments staying saved after an app restart
+- backup and restore
 
-**Flutter · Dart · SQLite · Material Design**
+corrections, system themes, and backup are also unfinished.
 
-## Focus
+## built with
 
-A personal project exploring a clear, practical way to manage everyday bills: readable cards, a monthly balance overview and local-first storage. No bank sync, cloud accounts or automatic money movement.
+flutter · dart · sqlite · material design
+
+## why I made it
+
+I wanted a practical way to handle everyday bills: readable cards, a monthly balance view, and storage that stays local. no bank sync, no cloud accounts, and no automatic money movement.
