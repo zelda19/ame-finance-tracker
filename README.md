@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Flutter-Android%20app-02569B?logo=flutter&logoColor=white">
+  <img src="https://img.shields.io/badge/Flutter-Androisd%20app-02569B?logo=flutter&logoColor=white">
   <img src="https://img.shields.io/badge/Dart-3.14%2B-0175C2?logo=dart&logoColor=white">
   <img src="https://img.shields.io/badge/SQLite-local%20storage-003B57?logo=sqlite&logoColor=white">
 </p>
@@ -25,16 +25,6 @@
   </a>
   <br>
   <em>Monthly balance and due-date filters at a glance.</em>
-</p>
-
-## Add a bill in three steps
-
-Enter a name, set the amount in pesos, and choose a due date. Open the bill later to see its details.
-
-<p align="center">
-  <a href="assets/demo3.jpg">
-    <img src="assets/demo3.jpg" alt="Add one-time bill form with title, peso amount, and due-date fields" width="240">
-  </a>
 </p>
 
 ## Your records stay on your phone
