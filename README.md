@@ -6,9 +6,10 @@ An offline-first Android app for tracking bills, manual payments and remaining b
 
 <p align="center">
   <img src="assets/demo.jpg" alt="Ame Finance Tracker home screen showing bill filters, a monthly balance summary and upcoming bill cards" width="320">
+  <img src="assets/demo2.jpg" alt="Additional Ame Finance Tracker app preview" width="320">
 </p>
 
-*Home screen preview. Displayed records are illustrative, not a guarantee of release readiness.*
+*App previews. Displayed records are illustrative, not a guarantee of release readiness.*
 
 ## At a glance
 
