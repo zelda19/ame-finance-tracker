@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <strong>Development preview — use fictional records only.</strong>
+  <strong>Development preview use fictional records only.</strong>
 </p>
 
 ---
