@@ -8,13 +8,13 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Flutter-Androisd%20app-02569B?logo=flutter&logoColor=white">
+  <img src="https://img.shields.io/badge/Flutter-Android%20app-02569B?logo=flutter&logoColor=white">
   <img src="https://img.shields.io/badge/Dart-3.14%2B-0175C2?logo=dart&logoColor=white">
   <img src="https://img.shields.io/badge/SQLite-local%20storage-003B57?logo=sqlite&logoColor=white">
 </p>
 
 <p align="center">
-  <strong>⚠ Development preview — use fictional records only.</strong>
+  <strong>Development preview use fictional records only.</strong>
 </p>
 
 ---
@@ -37,8 +37,8 @@ Bills are stored on-device in SQLite. The app doesn't connect to your bank or mo
 |---|---|
 | One-time bill entry | ✅ Available |
 | Local storage | ✅ Available |
-| Payment history |  In progress |
-| Balance calculations |  In progress |
-| Filters |  In progress |
+| Payment history | 🚧 In progress |
+| Balance calculations | 🚧 In progress |
+| Filters | 🚧 In progress |
 | Payment persistence after restart | ⚠ Not fully verified |
 | Backup / restore | ⚠ Not fully verified |
