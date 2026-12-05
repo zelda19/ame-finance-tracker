@@ -37,8 +37,8 @@ Bills are stored on-device in SQLite. The app doesn't connect to your bank or mo
 |---|---|
 | One-time bill entry | ✅ Available |
 | Local storage | ✅ Available |
-| Payment history | 🚧 In progress |
-| Balance calculations | 🚧 In progress |
-| Filters | 🚧 In progress |
+| Payment history |  In progress |
+| Balance calculations |  In progress |
+| Filters |  In progress |
 | Payment persistence after restart | ⚠ Not fully verified |
 | Backup / restore | ⚠ Not fully verified |
